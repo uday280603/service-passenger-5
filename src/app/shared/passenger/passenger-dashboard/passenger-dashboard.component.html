@@ -1,0 +1,30 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <app-passenger-count
+      [checkInCount]="checkInArr.length"
+      [totalPassenger]="getAllPassenger.length"
+      ></app-passenger-count>
+      <div class="card mb-3">
+        <div class="card-body">
+          <ul class="list-group">
+            <li
+              class="list-group-item"
+              *ngFor="let passenger of getAllPassenger"
+            >
+              {{ passenger.fullname }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <app-passenger-card
+      *ngFor="let pass of getAllPassenger ; trackby trackByFun"
+      [getPassengerObj]="pass"
+      (emitCheckInFlag)="getCheckInFlag($event)"></app-passenger-card>
+    </div>
+   
+  </div>
+   <ng-container *ngIf="getAllPassenger.length === 0">
+      <p class="alert alert-danger">No Passenger Yet..!</p>
+    </ng-container>
+</div>
